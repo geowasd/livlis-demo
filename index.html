@@ -4,627 +4,352 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Livlis — Livestream Selling Intelligence</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --red:#CC1C1C;--red2:#E83030;--red3:#FF6B6B;
-  --g:rgba(255,255,255,0.07);--gm:rgba(255,255,255,0.12);
-  --b:rgba(255,255,255,0.1);--bm:rgba(255,255,255,0.18);
-  --sh:0 8px 32px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.1);
-  --blur:blur(20px);
-  --t:#F5F5F5;--t2:rgba(255,255,255,0.55);--t3:rgba(255,255,255,0.28);
-  --green:#2ECC71;--amber:#F39C12;
-  --fd:"Cormorant Garamond",serif;--fb:"DM Sans",sans-serif;
-}
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
-body{font-family:var(--fb);font-weight:300;color:var(--t);background:#080808;overflow-x:hidden;}
-
-.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
-.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:drift 20s ease-in-out infinite alternate;}
-.b1{width:600px;height:600px;background:radial-gradient(circle,#CC1C1C,#500000);top:-180px;right:-120px;animation-duration:22s;}
-.b2{width:450px;height:450px;background:radial-gradient(circle,#800000,#200000);bottom:-120px;left:-80px;animation-duration:17s;animation-delay:-8s;}
-.b3{width:250px;height:250px;background:radial-gradient(circle,rgba(255,255,255,0.08),transparent);top:45%;left:45%;animation-duration:25s;animation-delay:-13s;}
-@keyframes drift{0%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,-25px) scale(1.05);}100%{transform:translate(-20px,30px) scale(0.96);}}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.25;transform:scale(0.6);}}
-@keyframes fadein{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
-@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
-@keyframes morph{0%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;}100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;}}
-@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(204,28,28,0);}50%{box-shadow:0 0 28px 5px rgba(204,28,28,0.4);}}
-@keyframes grow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
-@keyframes tin{from{opacity:0;transform:translateX(50px) scale(0.95);}to{opacity:1;transform:translateX(0) scale(1);}}
-@keyframes tout{from{opacity:1;transform:translateX(0);max-height:80px;}to{opacity:0;transform:translateX(50px);max-height:0;padding:0;margin:0;}}
-
-.gl{backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);background:var(--g);border:1px solid var(--b);box-shadow:var(--sh);position:relative;overflow:hidden;}
-.gl::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.06) 0%,rgba(255,255,255,0) 55%);pointer-events:none;border-radius:inherit;z-index:1;}
-:focus{outline:none;}:focus-visible{outline:2px solid var(--red3);outline-offset:3px;border-radius:6px;}
-
-.wrap{position:relative;z-index:10;width:min(1060px,92vw);margin:0 auto;}
-
-/* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px;gap:20px;position:relative;z-index:10;}
-.hero-eye{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red3);animation:fadein 0.7s ease 0.1s both;}
-.hero-title{font-family:var(--fd);font-size:clamp(4.5rem,13vw,10rem);font-weight:300;line-height:0.9;letter-spacing:-0.02em;background:linear-gradient(135deg,#fff 20%,var(--red3) 60%,var(--red) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadein 0.8s ease 0.2s both;}
-.hero-sub{max-width:460px;line-height:1.7;color:var(--t2);font-size:0.95rem;animation:fadein 0.8s ease 0.3s both;}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadein 0.8s ease 0.4s both;}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;width:min(560px,90vw);animation:fadein 0.8s ease 0.5s both;}
-.hstat{border-radius:16px;padding:18px 16px;text-align:center;}
-.hstat-n{font-family:var(--fd);font-size:2rem;background:linear-gradient(135deg,#fff,var(--red3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hstat-d{font-size:0.68rem;color:var(--t3);letter-spacing:0.05em;margin-top:3px;text-transform:uppercase;}
-
-/* Layout */
-.section{padding:56px 0;animation:fadein 0.7s ease both;}
-.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;}
-.st{font-family:var(--fd);font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:400;}
-.ss{font-size:0.68rem;color:var(--t3);letter-spacing:0.08em;text-transform:uppercase;}
-.div{height:1px;background:linear-gradient(90deg,transparent,var(--b),transparent);margin:48px 0;}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:50px;border:none;cursor:pointer;font-family:var(--fb);font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:var(--t);text-decoration:none;transition:transform 0.18s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.18s;position:relative;}
-.btn:active{transform:scale(0.96)!important;}
-.btn:disabled{opacity:0.4;cursor:not-allowed;pointer-events:none;}
-.btn-p{background:linear-gradient(135deg,rgba(204,28,28,0.55),rgba(100,0,0,0.55));border:1px solid rgba(204,28,28,0.5);box-shadow:0 4px 22px rgba(204,28,28,0.35);}
-.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(204,28,28,0.55);}
-.btn-g{background:var(--g);border:1px solid var(--b);box-shadow:var(--sh);}
-.btn-g:hover{background:var(--gm);transform:translateY(-2px);}
-.btn-d{background:linear-gradient(135deg,rgba(160,0,0,0.5),rgba(80,0,0,0.5));border:1px solid rgba(160,0,0,0.5);}
-.btn-d:hover{transform:translateY(-2px);}
-.btn-sm{padding:5px 14px;font-size:0.72rem;}
-.btn-lg{padding:14px 28px;font-size:0.95rem;}
-.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
-
-/* Cards */
-.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
-.card{border-radius:20px;padding:26px;transition:transform 0.35s cubic-bezier(0.22,0.68,0,1.2),box-shadow 0.35s,background 0.35s;}
-.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 60px rgba(0,0,0,0.5);background:var(--gm);}
-.card-lbl{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);margin-bottom:8px;}
-.card-title{font-family:var(--fd);font-size:1.8rem;font-weight:400;line-height:1.15;margin-bottom:10px;}
-.card-body{font-size:0.88rem;line-height:1.65;color:var(--t2);}
-
-/* Badges & Tags */
-.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:50px;font-size:0.65rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
-.b-red{background:rgba(204,28,28,0.2);border:1px solid rgba(204,28,28,0.4);color:var(--red3);}
-.b-wht{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);color:var(--t);}
-.b-grn{background:rgba(46,204,113,0.15);border:1px solid rgba(46,204,113,0.35);color:var(--green);}
-.b-amb{background:rgba(243,156,18,0.15);border:1px solid rgba(243,156,18,0.35);color:var(--amber);}
-.b-vio{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.16);color:rgba(255,255,255,0.65);}
-.bdot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:pulse 2s ease infinite;}
-.tag{display:inline-block;padding:5px 14px;border-radius:8px;font-size:0.72rem;background:var(--g);border:1px solid var(--b);backdrop-filter:var(--blur);transition:transform 0.18s,background 0.18s;cursor:default;}
-.tag:hover{background:var(--gm);transform:translateY(-2px);}
-.tags{display:flex;flex-wrap:wrap;gap:7px;}
-
-/* Dashboard */
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
-.stat{border-radius:14px;padding:14px 16px;}
-.stat-l{font-size:0.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px;}
-.stat-v{font-size:1.4rem;font-family:var(--fd);color:var(--t);}
-.stat-s{font-size:0.62rem;margin-top:3px;}
-.dash{display:grid;grid-template-columns:1fr 280px;gap:10px;}
-.panel{border-radius:16px;}
-.ph{padding:11px 16px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;}
-.ph-t{font-size:0.65rem;color:var(--red3);text-transform:uppercase;letter-spacing:2px;}
-.ph-s{font-size:0.65rem;color:var(--t3);}
-.buyer{display:grid;grid-template-columns:18px 30px 1fr auto;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--b);transition:background 0.15s;}
-.buyer:last-child{border-bottom:none;}
-.buyer:hover{background:rgba(255,255,255,0.03);}
-.rank{font-size:0.72rem;color:var(--t3);text-align:center;font-family:var(--fd);}
-.rank.top{color:var(--red3);}
-.av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:500;border:1px solid var(--bm);}
+body{font-family:'Inter',sans-serif;background:#fff;color:#111;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #f0f0f0;}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#111;}
+.nav-dot{width:9px;height:9px;border-radius:50%;background:#E53935;}
+.nav-wordmark{font-size:16px;font-weight:700;letter-spacing:-0.3px;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-size:13px;color:#666;text-decoration:none;transition:color 0.15s;}
+.nav-links a:hover{color:#111;}
+.nav-cta{background:#111;color:#fff;font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;text-decoration:none;transition:opacity 0.15s;}
+.nav-cta:hover{opacity:0.75;color:#fff;}
+.hero{padding:148px 24px 96px;text-align:center;max-width:820px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#fff5f5;border:1px solid #fecaca;color:#dc2626;font-size:12px;font-weight:600;padding:5px 12px;border-radius:50px;margin-bottom:28px;letter-spacing:0.01em;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#E53935;animation:lp 1.4s ease infinite;}
+@keyframes lp{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.25;transform:scale(0.6);}}
+.hero-title{font-size:clamp(3rem,7vw,5.5rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:#0a0a0a;margin-bottom:22px;}
+.hero-title span{color:#E53935;}
+.hero-sub{font-size:17px;line-height:1.65;color:#555;max-width:520px;margin:0 auto 36px;}
+.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.btn-p{background:#111;color:#fff;font-size:14px;font-weight:500;padding:11px 22px;border-radius:8px;text-decoration:none;transition:opacity 0.15s;display:inline-block;}
+.btn-p:hover{opacity:0.75;}
+.btn-g{background:#fff;color:#111;font-size:14px;font-weight:500;padding:11px 22px;border-radius:8px;text-decoration:none;border:1px solid #e0e0e0;transition:border-color 0.15s,background 0.15s;display:inline-block;}
+.btn-g:hover{border-color:#bbb;background:#fafafa;}
+.hero-note{font-size:12px;color:#bbb;margin-top:14px;}
+.proof{padding:44px 24px;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;text-align:center;}
+.proof-lbl{font-size:11px;color:#bbb;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;margin-bottom:18px;}
+.proof-logos{display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap;}
+.proof-logo{font-size:12px;font-weight:700;color:#ddd;letter-spacing:0.04em;}
+.section-label{font-size:11px;font-weight:700;color:#E53935;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+.section-title{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:700;letter-spacing:-0.03em;color:#0a0a0a;margin-bottom:10px;}
+.section-sub{font-size:15px;color:#666;max-width:460px;margin:0 auto 52px;line-height:1.65;}
+.centered{text-align:center;}
+.preview-wrap{max-width:1100px;margin:0 auto;padding:80px 24px;}
+.dashboard{background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.04);}
+.db-header{padding:13px 20px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;background:#fafafa;}
+.db-title{font-size:13px;font-weight:600;color:#111;}
+.db-session{font-size:11px;color:#aaa;margin-top:1px;}
+.db-live{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#E53935;letter-spacing:0.06em;}
+.db-live-dot{width:6px;height:6px;border-radius:50%;background:#E53935;animation:lp 1.4s ease infinite;}
+.db-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #f0f0f0;}
+.db-stat{padding:15px 20px;border-right:1px solid #f0f0f0;}
+.db-stat:last-child{border-right:none;}
+.stat-l{font-size:10px;font-weight:600;color:#bbb;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+.stat-v{font-size:21px;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;}
+.stat-s{font-size:11px;margin-top:2px;font-weight:500;}
+.s-grn{color:#16a34a;}.s-red{color:#E53935;}
+.db-body{display:grid;grid-template-columns:1fr 290px;}
+.db-left{border-right:1px solid #f0f0f0;}
+.db-ph{padding:11px 20px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;background:#fafafa;}
+.ph-t{font-size:10px;font-weight:700;color:#111;text-transform:uppercase;letter-spacing:0.06em;}
+.ph-s{font-size:10px;color:#bbb;}
+.brow{display:grid;grid-template-columns:22px 30px 1fr auto;align-items:center;gap:11px;padding:10px 20px;border-bottom:1px solid #f8f8f8;transition:background 0.1s;}
+.brow:last-child{border-bottom:none;}
+.brow:hover{background:#fafafa;}
+.brank{font-size:10px;color:#ddd;font-weight:600;text-align:center;}
+.brank.top{color:#E53935;}
+.bav{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
 .binfo{min-width:0;}
-.bname{font-size:0.8rem;color:var(--t);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.vip{font-size:0.55rem;padding:2px 5px;border:1px solid rgba(204,28,28,0.55);color:var(--red3);border-radius:3px;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;background:rgba(204,28,28,0.1);}
-.btags{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap;}
-.btag{font-size:0.58rem;padding:2px 7px;border-radius:20px;}
+.bname{font-size:12px;font-weight:500;color:#111;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bvip{font-size:9px;padding:2px 5px;background:#fff5f5;border:1px solid #fecaca;color:#dc2626;border-radius:3px;font-weight:700;letter-spacing:0.04em;flex-shrink:0;}
+.btags{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap;}
+.btag{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:500;}
 .bspend{text-align:right;}
-.bval{font-size:0.88rem;color:var(--t);font-family:var(--fd);}
-.bcnt{font-size:0.62rem;color:var(--t3);margin-top:2px;}
-.insight{margin:0 14px 9px;border-left:2px solid var(--red);padding:7px 11px;background:rgba(204,28,28,0.06);border-radius:0 5px 5px 0;}
-.ins-l{font-size:0.57rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--red3);margin-bottom:3px;}
-.ins-t{font-size:0.72rem;color:var(--t2);line-height:1.55;}
-.ins-t strong{color:var(--t);font-weight:400;}
-.act{display:flex;align-items:flex-start;gap:9px;padding:9px 14px;border-bottom:1px solid var(--b);}
-.act:last-child{border-bottom:none;}
-.act-ico{width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;}
-.act-buy{background:rgba(46,204,113,0.12);color:var(--green);border:1px solid rgba(46,204,113,0.2);}
-.act-join{background:rgba(204,28,28,0.12);color:var(--red3);border:1px solid rgba(204,28,28,0.2);}
-.act-text{flex:1;min-width:0;}
-.act-main{font-size:0.7rem;color:var(--t2);line-height:1.45;}
-.act-main strong{color:var(--t);font-weight:400;}
-.act-time{font-size:0.62rem;color:var(--t3);margin-top:1px;}
-.act-amt{font-size:0.75rem;color:var(--green);flex-shrink:0;font-family:var(--fd);}
-.live-badge{display:inline-flex;align-items:center;gap:5px;font-size:0.62rem;color:var(--red3);border:1px solid rgba(204,28,28,0.4);padding:3px 10px;border-radius:20px;background:rgba(204,28,28,0.1);letter-spacing:1px;text-transform:uppercase;}
-.live-dot{width:5px;height:5px;border-radius:50%;background:var(--red2);animation:pulse 1.2s infinite;}
-
-/* Accordion */
-.acc{display:flex;flex-direction:column;gap:7px;}
-.acc-item{border-radius:14px;overflow:hidden;}
-.acc-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-family:var(--fb);font-size:0.8rem;font-weight:500;color:var(--t);cursor:pointer;border:none;background:transparent;text-align:left;transition:background 0.18s;}
-.acc-trigger:hover{background:var(--g);}
-.acc-icon{width:22px;height:22px;border-radius:50%;border:1px solid var(--b);background:var(--g);display:flex;align-items:center;justify-content:center;font-size:0.58rem;flex-shrink:0;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),background 0.18s,border-color 0.18s;}
-.acc-item.open .acc-icon{transform:rotate(180deg);background:rgba(204,28,28,0.2);border-color:rgba(204,28,28,0.5);}
-.acc-body{overflow:hidden;max-height:0;transition:max-height 0.35s ease;}
-.acc-item.open .acc-body{max-height:300px;}
-.acc-content{padding:0 18px 14px;font-size:0.8rem;line-height:1.7;color:var(--t2);}
-
-/* Nav */
-.nav{display:flex;align-items:center;gap:4px;padding:6px;border-radius:50px;}
-.nav-item{padding:8px 20px;border-radius:50px;font-size:0.8rem;opacity:0.5;cursor:pointer;transition:background 0.18s,opacity 0.18s,transform 0.18s;}
-.nav-item:hover{opacity:1;transform:translateY(-1px);}
-.nav-item.on{background:var(--gm);border:1px solid var(--b);opacity:1;}
-
-/* Tabs */
-.tabs{display:flex;flex-direction:column;gap:14px;}
-.tab-list{display:flex;align-items:center;gap:4px;padding:4px;border-radius:50px;overflow-x:auto;scrollbar-width:none;}
-.tab-list::-webkit-scrollbar{display:none;}
-.tab-btn{padding:8px 20px;border-radius:50px;font-size:0.8rem;opacity:0.5;cursor:pointer;border:none;background:transparent;color:var(--t);font-family:var(--fb);white-space:nowrap;transition:background 0.18s,opacity 0.18s;}
-.tab-btn:hover{opacity:1;background:var(--g);}
-.tab-btn[aria-selected="true"]{background:var(--gm);border:1px solid var(--b);opacity:1;}
-.tab-panel{display:none;animation:fadein 0.3s ease both;}
-.tab-panel.on{display:block;}
-.toggle{display:flex;border-radius:50px;padding:4px;gap:4px;}
-.tog-opt{padding:7px 18px;border-radius:50px;font-size:0.8rem;cursor:pointer;transition:background 0.18s;}
-.tog-opt.on{background:var(--gm);}
-
-/* Inputs */
-.inp,.sel,.ta{width:100%;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:var(--g);backdrop-filter:var(--blur);color:var(--t);font-family:var(--fb);font-size:0.88rem;outline:none;transition:border-color 0.18s,box-shadow 0.18s,background 0.18s;}
-.inp::placeholder,.ta::placeholder{opacity:0.4;}
-.inp:focus,.sel:focus,.ta:focus{border-color:rgba(204,28,28,0.6);background:var(--gm);box-shadow:0 0 0 3px rgba(204,28,28,0.15);}
-.sel{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.4)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;}
-.sel option{background:#1a0000;}
-.ta{resize:vertical;min-height:90px;}
-.inp-wrap{position:relative;display:flex;align-items:center;}
-.inp-ico{position:absolute;right:14px;opacity:0.4;pointer-events:none;}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
-.form-full{grid-column:1/-1;}
-lbl{display:block;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--t2);margin-bottom:7px;}
-.rng{-webkit-appearance:none;width:100%;height:4px;border-radius:50px;background:rgba(255,255,255,0.15);outline:none;cursor:pointer;}
-.rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--red2),var(--red));border:2px solid rgba(255,255,255,0.35);box-shadow:0 2px 10px rgba(204,28,28,0.5);cursor:pointer;}
-
-/* Switch */
-.sw-label{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:0.8rem;color:var(--t);}
-.sw-label input{position:absolute;opacity:0;width:0;height:0;}
-.sw-track{position:relative;width:42px;height:22px;border-radius:50px;border:1px solid var(--b);background:var(--g);transition:background 0.18s,border-color 0.18s;flex-shrink:0;}
-.sw-thumb{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.6);transition:transform 0.18s cubic-bezier(0.34,1.56,0.64,1),background 0.18s;}
-.sw-label input:checked+.sw-track{background:rgba(204,28,28,0.3);border-color:rgba(204,28,28,0.6);}
-.sw-label input:checked+.sw-track .sw-thumb{transform:translateX(20px);background:var(--red2);}
-
-/* Radio */
-.rad-label{display:inline-flex;align-items:center;gap:10px;font-size:0.8rem;cursor:pointer;color:var(--t);}
-.rad-label input{position:absolute;opacity:0;width:0;height:0;}
-.rad-box{width:18px;height:18px;border-radius:50%;border:1px solid var(--b);background:var(--g);display:grid;place-items:center;flex-shrink:0;transition:background 0.18s,border-color 0.18s;}
-.rad-box::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--red3);opacity:0;transform:scale(0.3);transition:opacity 0.18s,transform 0.18s cubic-bezier(0.34,1.56,0.64,1);}
-.rad-label input:checked+.rad-box{background:rgba(204,28,28,0.15);border-color:rgba(204,28,28,0.6);}
-.rad-label input:checked+.rad-box::after{opacity:1;transform:scale(1);}
-
-/* Progress */
-.prog-wrap{margin-top:10px;width:100%;}
-.prog-bar{height:5px;border-radius:50px;background:rgba(255,255,255,0.1);overflow:hidden;margin-top:5px;}
-.prog-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--red),var(--red3));transform-origin:left;animation:grow 1.2s cubic-bezier(0.34,1.56,0.64,1) 0.5s both;}
-.prog-lbl{display:flex;justify-content:space-between;font-size:0.68rem;opacity:0.5;}
-.profile-av{width:64px;height:64px;border-radius:50%;border:2px solid rgba(204,28,28,0.4);background:linear-gradient(135deg,var(--red),#400000);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:500;box-shadow:0 4px 18px rgba(204,28,28,0.3);}
-
-/* Skeleton */
-.skel{position:relative;overflow:hidden;border-radius:8px;background:var(--g);}
-.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.1) 50%,rgba(255,255,255,0) 100%);background-size:200% auto;animation:shimmer 1.8s linear infinite;}
-.skel-t{height:14px;}.skel-h{height:26px;border-radius:4px;}.skel-c{border-radius:50%;}
-.skel-layout{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:20px;}
-.skel-row{display:flex;align-items:center;gap:14px;}
-.skel-lines{flex:1;display:flex;flex-direction:column;gap:7px;}
-
-/* Notif */
-.notif{border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:9px;transition:transform 0.18s cubic-bezier(0.34,1.56,0.64,1);}
-.notif:hover{transform:translateX(6px);}
-.notif-ico{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-.nico-r{background:rgba(204,28,28,0.2);}.nico-w{background:rgba(255,255,255,0.09);}.nico-a{background:rgba(243,156,18,0.16);}
-.notif-t{font-size:0.85rem;font-weight:500;margin-bottom:2px;}
-.notif-d{font-size:0.7rem;opacity:0.5;}
-.notif-time{margin-left:auto;font-size:0.65rem;opacity:0.35;white-space:nowrap;}
-
-/* Toast */
-.toast-region{position:fixed;bottom:20px;right:20px;z-index:800;display:flex;flex-direction:column;gap:7px;pointer-events:none;width:min(340px,90vw);}
-.toast{border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;pointer-events:all;cursor:pointer;animation:tin 0.35s cubic-bezier(0.34,1.56,0.64,1) both;transition:transform 0.18s;}
-.toast:hover{transform:translateX(-4px);}
-.toast.out{animation:tout 0.3s ease forwards;}
-.toast-icon{font-size:1.1rem;flex-shrink:0;}
-.toast-body{flex:1;}
-.toast-title{font-size:0.8rem;font-weight:500;}
-.toast-desc{font-size:0.68rem;color:var(--t2);margin-top:1px;}
-.toast-close{opacity:0.4;font-size:0.68rem;flex-shrink:0;}
-.toast:hover .toast-close{opacity:1;}
-.t-s{border-color:rgba(46,204,113,0.4)!important;box-shadow:0 4px 20px rgba(46,204,113,0.2)!important;}
-.t-e{border-color:rgba(204,28,28,0.4)!important;box-shadow:0 4px 20px rgba(204,28,28,0.2)!important;}
-.t-w{border-color:rgba(243,156,18,0.4)!important;box-shadow:0 4px 20px rgba(243,156,18,0.2)!important;}
-.t-i{border-color:rgba(255,255,255,0.18)!important;}
-
-/* Stepper */
-.stepper{display:flex;align-items:center;}
-.step{display:flex;align-items:center;gap:7px;flex:1;}
-.step:last-child{flex:none;}
-.step-conn{flex:1;height:1px;background:var(--b);margin:0 4px;transition:background 0.35s;}
-.step.done .step-conn{background:rgba(204,28,28,0.5);}
-.step-node{width:34px;height:34px;border-radius:50%;border:2px solid var(--b);background:var(--g);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:500;flex-shrink:0;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);}
-.step.done .step-node{background:rgba(204,28,28,0.2);border-color:rgba(204,28,28,0.65);box-shadow:0 0 14px rgba(204,28,28,0.25);}
-.step.active .step-node{background:rgba(204,28,28,0.15);border-color:rgba(204,28,28,0.65);animation:glow 2.5s ease infinite;}
-.step-lbl{font-size:0.68rem;color:var(--t3);white-space:nowrap;}
-.step.active .step-lbl{color:var(--t);font-weight:500;}
-.step.done .step-lbl{color:var(--t2);}
-
-/* Anim grid */
-.anim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;}
-.anim-demo{border-radius:14px;padding:22px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;min-height:140px;text-align:center;}
-.anim-orb{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--red2),var(--red));border:1px solid rgba(255,255,255,0.28);box-shadow:0 4px 18px rgba(204,28,28,0.38);}
-.anim-lbl{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);}
-.anim-demo:nth-child(1) .anim-orb{animation:morph 5s ease-in-out infinite;}
-.anim-demo:nth-child(2) .anim-orb{background:linear-gradient(90deg,rgba(204,28,28,0),rgba(255,107,107,0.7),rgba(204,28,28,0));background-size:200% auto;animation:shimmer 2s linear infinite;}
-.anim-demo:nth-child(3) .anim-orb{animation:floaty 3s ease-in-out infinite;}
-.anim-demo:nth-child(4) .anim-orb{animation:glow 2.5s ease-in-out infinite;}
-
-/* Footer */
-.footer{padding:40px 0 60px;text-align:center;}
-.footer-logo{font-family:var(--fd);font-size:3.5rem;font-weight:300;letter-spacing:5px;text-transform:uppercase;background:linear-gradient(135deg,#fff 20%,var(--red3) 60%,var(--red) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:7px;}
-.footer-sub{font-size:0.68rem;color:var(--t3);letter-spacing:0.06em;}
-
-@media(max-width:700px){.stat-grid{grid-template-columns:1fr 1fr;}.dash{grid-template-columns:1fr;}.form-grid{grid-template-columns:1fr;}.hero-stats{grid-template-columns:1fr;}}
+.bval{font-size:13px;font-weight:600;color:#111;}
+.bcnt{font-size:10px;color:#bbb;margin-top:1px;}
+.db-right{display:flex;flex-direction:column;}
+.insight{padding:12px 16px;border-bottom:1px solid #f5f5f5;}
+.ins-l{font-size:9px;font-weight:700;color:#E53935;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:3px;}
+.ins-t{font-size:11px;color:#555;line-height:1.5;}
+.ins-t strong{color:#111;font-weight:500;}
+.arow{display:flex;align-items:flex-start;gap:9px;padding:9px 16px;border-bottom:1px solid #f8f8f8;}
+.arow:last-child{border-bottom:none;}
+.aico{width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.a-buy{background:#f0fdf4;}.a-join{background:#fff5f5;}
+.amain{font-size:11px;color:#777;line-height:1.4;flex:1;}
+.amain strong{color:#111;font-weight:500;}
+.atime{font-size:10px;color:#ccc;margin-top:1px;}
+.aamt{font-size:12px;font-weight:600;color:#16a34a;flex-shrink:0;}
+.features-wrap{max-width:1100px;margin:0 auto;padding:80px 24px;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#f0f0f0;border:1px solid #f0f0f0;border-radius:14px;overflow:hidden;}
+.feat-card{background:#fff;padding:28px 24px;}
+.feat-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:14px;}
+.fi-r{background:#fff5f5;}.fi-g{background:#f8f8f8;}
+.feat-title{font-size:14px;font-weight:600;color:#0a0a0a;margin-bottom:7px;letter-spacing:-0.01em;}
+.feat-body{font-size:13px;color:#666;line-height:1.6;}
+.how-wrap{padding:80px 24px;background:#fafafa;}
+.how-inner{max-width:1100px;margin:0 auto;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px;}
+.step{text-align:center;}
+.step-num{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #e8e8e8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#111;margin:0 auto 12px;}
+.step-title{font-size:14px;font-weight:600;color:#0a0a0a;margin-bottom:5px;}
+.step-body{font-size:12px;color:#777;line-height:1.6;}
+.vip-wrap{max-width:1100px;margin:0 auto;padding:80px 24px;}
+.vip-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.vip-text .section-label{text-align:left;}
+.vip-text h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:700;letter-spacing:-0.03em;color:#0a0a0a;margin-bottom:14px;line-height:1.2;}
+.vip-text p{font-size:14px;color:#666;line-height:1.7;margin-bottom:16px;}
+.vip-ui{background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.04);}
+.vip-ph{padding:12px 16px;border-bottom:1px solid #f0f0f0;background:#fafafa;}
+.vip-ph-t{font-size:12px;font-weight:600;color:#111;}
+.vip-ph-s{font-size:11px;color:#aaa;margin-top:1px;}
+.vip-body{padding:18px 16px;}
+.vip-lbl{font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px;}
+.vip-sub{font-size:12px;color:#888;margin-bottom:14px;line-height:1.5;}
+.vip-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.vip-slider{-webkit-appearance:none;flex:1;height:3px;border-radius:50px;background:#ebebeb;outline:none;cursor:pointer;}
+.vip-slider::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#E53935;cursor:pointer;box-shadow:0 1px 4px rgba(229,57,53,0.35);}
+.vip-val{font-size:14px;font-weight:600;color:#111;min-width:55px;text-align:right;}
+.vip-presets{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px;}
+.vip-preset{font-size:11px;padding:4px 9px;background:#f5f5f5;border:1px solid #eaeaea;color:#555;border-radius:5px;cursor:pointer;transition:all 0.15s;}
+.vip-preset:hover{border-color:#E53935;color:#E53935;background:#fff5f5;}
+.vip-preview{background:#fafafa;border-radius:7px;padding:11px 13px;}
+.vip-prev-lbl{font-size:10px;font-weight:600;color:#bbb;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:7px;}
+.vip-prow{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:4px;}
+.vip-prow:last-child{margin-bottom:0;}
+.vip-save{margin-top:12px;display:block;width:100%;padding:9px;background:#111;color:#fff;font-size:12px;font-weight:500;border:none;border-radius:6px;cursor:pointer;transition:opacity 0.15s;}
+.vip-save:hover{opacity:0.75;}
+.csv-wrap{padding:80px 24px;background:#fafafa;}
+.csv-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.csv-ui{background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.04);}
+.csv-drop{border:1.5px dashed #e5e5e5;border-radius:9px;padding:28px 18px;text-align:center;margin:14px;}
+.csv-ico{font-size:20px;color:#ccc;margin-bottom:9px;}
+.csv-title{font-size:13px;font-weight:500;color:#111;margin-bottom:3px;}
+.csv-sub{font-size:11px;color:#999;margin-bottom:12px;line-height:1.5;}
+.csv-fmts{display:flex;gap:5px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;}
+.csv-fmt{font-size:10px;padding:3px 7px;background:#f5f5f5;border:1px solid #eaeaea;color:#999;border-radius:4px;}
+.csv-btn{padding:7px 16px;background:#fff;border:1px solid #e0e0e0;color:#555;font-size:12px;font-weight:500;border-radius:6px;cursor:pointer;transition:all 0.15s;}
+.csv-btn:hover{border-color:#bbb;}
+.parse-wrap{padding:0 14px 14px;}
+.parse-lbl{font-size:10px;font-weight:600;color:#bbb;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:7px;}
+.prow{display:flex;align-items:center;gap:9px;padding:7px 11px;background:#fafafa;border-radius:6px;margin-bottom:3px;}
+.prow:last-child{margin-bottom:0;}
+.pico{font-size:11px;flex-shrink:0;}
+.ptext{flex:1;font-size:11px;color:#666;}
+.pstatus{font-size:11px;font-weight:500;}
+.ps-done{color:#16a34a;}.ps-proc{color:#f59e0b;}
+.cta-wrap{padding:100px 24px;text-align:center;}
+.cta-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-0.04em;color:#0a0a0a;margin-bottom:14px;}
+.cta-sub{font-size:16px;color:#666;margin-bottom:32px;}
+footer{padding:28px 24px;border-top:1px solid #f0f0f0;text-align:center;}
+.foot-logo{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:6px;}
+.foot-dot{width:8px;height:8px;border-radius:50%;background:#E53935;}
+.foot-name{font-size:14px;font-weight:700;color:#111;}
+.foot-sub{font-size:12px;color:#ccc;}
+.divider{height:1px;background:#f0f0f0;max-width:1100px;margin:0 auto;}
+@media(max-width:768px){.db-body{grid-template-columns:1fr;}.db-stats{grid-template-columns:1fr 1fr;}.feat-grid{grid-template-columns:1fr;}.steps{grid-template-columns:1fr 1fr;}.vip-inner,.csv-inner{grid-template-columns:1fr;gap:36px;}.nav-links{display:none;}}
 </style>
 </head>
 <body>
 
-<div class="scene" aria-hidden="true">
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><div class="nav-dot"></div><span class="nav-wordmark">Livlis</span></a>
+    <div class="nav-links">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+    </div>
+    <a href="#cta" class="nav-cta">Get early access</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><div class="badge-dot"></div>Built for Whatnot sellers</div>
+  <h1 class="hero-title">Know your buyers<br><span>before they buy.</span></h1>
+  <p class="hero-sub">Real-time buyer intelligence during your livestreams. See who is watching, what they love, and when they are ready to purchase.</p>
+  <div class="hero-actions">
+    <a href="#dashboard" class="btn-p">See the dashboard →</a>
+    <a href="#how" class="btn-g">How it works</a>
+  </div>
+  <p class="hero-note">Whatnot Seller API · Anthropic AI · Built for live commerce</p>
+</section>
+
+<div class="proof">
+  <div class="proof-lbl">Designed for sellers across every category</div>
+  <div class="proof-logos">
+    <span class="proof-logo">LUXURY BAGS</span>
+    <span class="proof-logo">SNEAKERS</span>
+    <span class="proof-logo">STREETWEAR</span>
+    <span class="proof-logo">JEWELRY</span>
+    <span class="proof-logo">VINTAGE</span>
+    <span class="proof-logo">TRADING CARDS</span>
+  </div>
 </div>
 
-<div class="toast-region" id="toasts"></div>
-
-<main>
-  <header class="hero">
-    <span class="hero-eye">Whatnot · Livestream Intelligence · AI Powered</span>
-    <h1 class="hero-title">Livlis</h1>
-    <p class="hero-sub">Real-time buyer intelligence for live sellers. Know who is watching, what they buy, and when they are ready to purchase — before you even ask.</p>
-    <div class="hero-cta">
-      <a href="#dashboard" class="gl btn btn-p">See it live →</a>
-      <a href="#how" class="gl btn btn-g">How it works</a>
-    </div>
-    <div class="hero-stats">
-      <div class="gl hstat"><div class="hstat-n">Live</div><div class="hstat-d">Real-time data</div></div>
-      <div class="gl hstat"><div class="hstat-n">AI</div><div class="hstat-d">Buyer insights</div></div>
-      <div class="gl hstat"><div class="hstat-n">VIP</div><div class="hstat-d">Your rules</div></div>
-    </div>
-  </header>
-
-  <div class="wrap">
-
-    <!-- DASHBOARD -->
-    <section class="section" id="dashboard">
-      <div class="sh"><h2 class="st">Live dashboard</h2><span class="ss">Updates in real time · Hover to interact</span></div>
-      <div class="stat-grid">
-        <div class="gl stat"><div class="stat-l">Revenue</div><div class="stat-v">$4,820</div><div class="stat-s" style="color:var(--green)">↑ 23% vs last show</div></div>
-        <div class="gl stat"><div class="stat-l">Active viewers</div><div class="stat-v">142</div><div class="stat-s" style="color:var(--green)">↑ 18 joined last 5min</div></div>
-        <div class="gl stat"><div class="stat-l">Orders</div><div class="stat-v">38</div><div class="stat-s" style="color:var(--green)">↑ 12 this hour</div></div>
-        <div class="gl stat"><div class="stat-l">VIP buyers live</div><div class="stat-v">3</div><div class="stat-s" style="color:var(--red3)">Above $2,000 threshold</div></div>
-      </div>
-      <div class="dash">
-        <div class="gl panel">
-          <div class="ph"><div class="ph-t">Buyer leaderboard</div><div class="ph-s">Lifetime spend</div></div>
-          <div class="buyer"><div class="rank top">I</div><div class="av" style="background:rgba(204,28,28,0.2);color:var(--red3)">SK</div><div class="binfo"><div class="bname">Sarah K. <span class="vip">VIP</span></div><div class="btags"><span class="btag" style="background:rgba(204,28,28,0.12);color:var(--red3);border:1px solid rgba(204,28,28,0.22)">Louis Vuitton</span><span class="btag" style="background:rgba(200,150,255,0.1);color:#C8A0FF;border:1px solid rgba(200,150,255,0.18)">Dior</span></div></div><div class="bspend"><div class="bval">$2,140</div><div class="bcnt">14 orders</div></div></div>
-          <div class="buyer"><div class="rank top">II</div><div class="av" style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.7)">MR</div><div class="binfo"><div class="bname">Marcus R. <span class="vip">VIP</span></div><div class="btags"><span class="btag" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.1)">Off-White</span><span class="btag" style="background:rgba(100,220,150,0.1);color:#64DC96;border:1px solid rgba(100,220,150,0.18)">Gucci</span></div></div><div class="bspend"><div class="bval">$2,080</div><div class="bcnt">11 orders</div></div></div>
-          <div class="buyer"><div class="rank top">III</div><div class="av" style="background:rgba(200,150,255,0.12);color:#C8A0FF">JL</div><div class="binfo"><div class="bname">Jamie L. <span class="vip">VIP</span></div><div class="btags"><span class="btag" style="background:rgba(100,200,255,0.1);color:#64C8FF;border:1px solid rgba(100,200,255,0.18)">Chanel</span></div></div><div class="bspend"><div class="bval">$2,010</div><div class="bcnt">9 orders</div></div></div>
-          <div class="buyer"><div class="rank">IV</div><div class="av" style="background:rgba(255,200,100,0.12);color:#FFC864">AT</div><div class="binfo"><div class="bname">Aaliyah T.</div><div class="btags"><span class="btag" style="background:rgba(200,150,255,0.1);color:#C8A0FF;border:1px solid rgba(200,150,255,0.18)">Dior</span></div></div><div class="bspend"><div class="bval">$980</div><div class="bcnt">7 orders</div></div></div>
-          <div class="buyer"><div class="rank">V</div><div class="av" style="background:rgba(100,200,255,0.12);color:#64C8FF">DC</div><div class="binfo"><div class="bname">Devon C.</div><div class="btags"><span class="btag" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.1)">Off-White</span></div></div><div class="bspend"><div class="bval">$760</div><div class="bcnt">5 orders</div></div></div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="gl panel" style="flex:1;">
-            <div class="ph"><div class="ph-t">AI insights</div><div class="ph-s">30s ago</div></div>
-            <div style="padding-top:9px;">
-              <div class="insight"><div class="ins-l">VIP alert</div><div class="ins-t"><strong>Sarah K.</strong> just joined. She has purchased LV in 3 of your last 4 sessions.</div></div>
-              <div class="insight"><div class="ins-l">Brand signal</div><div class="ins-t"><strong>60% of viewers</strong> have purchased Dior or LV before. Strong luxury intent.</div></div>
-              <div class="insight"><div class="ins-l">Prediction</div><div class="ins-t"><strong>Marcus R.</strong> typically buys within 20 minutes. He has been watching for 18.</div></div>
-            </div>
-          </div>
-          <div class="gl panel">
-            <div class="ph"><div class="ph-t">Live activity</div><div class="live-badge"><div class="live-dot"></div>Live</div></div>
-            <div class="act"><div class="act-ico act-buy">🛍</div><div class="act-text"><div class="act-main"><strong>Sarah K.</strong> purchased LV Neverfull MM</div><div class="act-time">Just now</div></div><div class="act-amt">$320</div></div>
-            <div class="act"><div class="act-ico act-join">👤</div><div class="act-text"><div class="act-main"><strong>Marcus R.</strong> joined the stream</div><div class="act-time">2 min ago</div></div><div class="act-amt" style="color:var(--red3)">VIP</div></div>
-            <div class="act"><div class="act-ico act-buy">🛍</div><div class="act-text"><div class="act-main"><strong>Jamie L.</strong> purchased Chanel classic flap</div><div class="act-time">5 min ago</div></div><div class="act-amt">$540</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- CARDS -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Buyer profiles</h2><span class="ss">Hover to interact</span></div>
-      <div class="card-grid">
-        <div class="gl card"><div class="card-lbl">Top buyer · 14 orders</div><h3 class="card-title">Sarah K.</h3><p class="card-body">Consistent LV and Dior buyer. Purchases within the first 10 minutes of every session she joins. Has not missed a drop in 6 weeks.</p><div style="margin-top:18px;display:flex;gap:7px;flex-wrap:wrap;"><span class="badge b-red"><span class="bdot"></span>VIP</span><span class="badge b-wht">Louis Vuitton</span></div></div>
-        <div class="gl card" style="background:rgba(0,0,0,0.2);border-color:rgba(255,255,255,0.06)"><div class="card-lbl">High frequency · 11 orders</div><h3 class="card-title">Marcus R.</h3><p class="card-body">Off-White and Gucci affinity. Joins late but buys big. High probability of purchase in the next 5 minutes based on his pattern.</p><div style="margin-top:18px;"><span class="badge b-red"><span class="bdot"></span>VIP</span></div></div>
-        <div class="gl card" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px;">
-          <div class="profile-av">JL</div>
-          <div style="font-family:var(--fd);font-size:1.3rem;">Jamie L.</div>
-          <div style="font-size:0.78rem;color:var(--t3);">VIP · 9 orders · 3 sessions</div>
-          <div class="prog-wrap" style="width:100%;text-align:left;"><div class="prog-lbl"><span>Chanel affinity</span><span>87%</span></div><div class="prog-bar"><div class="prog-fill" style="width:87%"></div></div></div>
-          <div class="prog-wrap" style="width:100%;text-align:left;"><div class="prog-lbl"><span>Purchase likelihood</span><span>94%</span></div><div class="prog-bar"><div class="prog-fill" style="width:94%"></div></div></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- BUTTONS -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Seller controls</h2><span class="ss">Buttons · Sizes · Variants</span></div>
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <div class="btn-row">
-          <button class="gl btn btn-p" onclick="toast('success','Session started','Livlis is now tracking your stream live.')">Start session</button>
-          <button class="gl btn btn-g" onclick="toast('info','Data exported','Your session data has been exported.')">Export data</button>
-          <button class="gl btn btn-d" onclick="toast('warning','Session ended','Your stream session has been closed.')">End session</button>
-          <button class="gl btn btn-g" disabled>Offline</button>
-        </div>
-        <div class="btn-row">
-          <button class="gl btn btn-p btn-sm">Small</button>
-          <button class="gl btn btn-p">Default</button>
-          <button class="gl btn btn-p btn-lg">Go live →</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- NAV + TABS -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Navigation &amp; tabs</h2><span class="ss">Pill nav · Tab panels · Toggle</span></div>
-      <div style="display:flex;flex-direction:column;gap:20px;">
-        <nav class="gl nav" aria-label="Dashboard">
-          <span class="nav-item on" onclick="navClick(this)">Leaderboard</span>
-          <span class="nav-item" onclick="navClick(this)">Insights</span>
-          <span class="nav-item" onclick="navClick(this)">History</span>
-          <span class="nav-item" onclick="navClick(this)">Settings</span>
-        </nav>
-        <div class="tabs" id="demo-tabs">
-          <div class="gl tab-list" role="tablist">
-            <button class="tab-btn" role="tab" aria-selected="true" id="t1" aria-controls="tp1">Current session</button>
-            <button class="tab-btn" role="tab" aria-selected="false" id="t2" aria-controls="tp2">All time</button>
-            <button class="tab-btn" role="tab" aria-selected="false" id="t3" aria-controls="tp3">By brand</button>
-          </div>
-          <div id="tp1" class="gl card tab-panel on" role="tabpanel" aria-labelledby="t1"><h3 class="card-title">Current session</h3><p class="card-body">Showing live data from your active stream. 38 orders placed, 3 VIP buyers present, $4,820 in revenue generated so far this session.</p></div>
-          <div id="tp2" class="gl card tab-panel" role="tabpanel" aria-labelledby="t2"><h3 class="card-title">All time</h3><p class="card-body">Sarah K. has spent $2,140 across 14 sessions making her your highest lifetime value buyer. Louis Vuitton drives 42% of your total revenue.</p></div>
-          <div id="tp3" class="gl card tab-panel" role="tabpanel" aria-labelledby="t3"><h3 class="card-title">By brand</h3><p class="card-body">Louis Vuitton drives 42% of revenue. Dior is second at 28%. Off-White buyers are the most frequent purchasers by session count.</p></div>
-        </div>
-        <div class="gl toggle" role="group">
-          <span class="tog-opt on" onclick="togClick(this)">Live</span>
-          <span class="tog-opt" onclick="togClick(this)">Historical</span>
-          <span class="tog-opt" onclick="togClick(this)">Analytics</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- FORM -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Seller onboarding</h2><span class="ss">Inputs · Switches · Radio</span></div>
-      <div class="gl" style="border-radius:20px;padding:28px;">
-        <div class="form-grid">
-          <div><lbl>Store name</lbl><input class="inp" placeholder="e.g. My Store" aria-label="Store name"></div>
-          <div><lbl>Whatnot handle</lbl><input class="inp" placeholder="@yourhandle" aria-label="Handle"></div>
-          <div class="form-full"><lbl>Email</lbl><div class="inp-wrap"><input class="inp" type="email" placeholder="you@example.com" aria-label="Email"><span class="inp-ico">✉</span></div></div>
-          <div class="form-full"><lbl>Category</lbl>
-            <select class="sel" aria-label="Category">
-              <option value="">Choose your niche…</option>
-              <option>Luxury designer bags</option>
-              <option>Sneakers</option>
-              <option>Streetwear</option>
-              <option>Jewelry</option>
-            </select>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-          <div>
-            <lbl style="display:block;margin-bottom:10px;">Notifications</lbl>
-            <div style="display:flex;flex-direction:column;gap:9px;">
-              <label class="sw-label"><input type="checkbox" checked><span class="sw-track"><span class="sw-thumb"></span></span>VIP buyer alerts</label>
-              <label class="sw-label"><input type="checkbox" checked><span class="sw-track"><span class="sw-thumb"></span></span>Purchase notifications</label>
-              <label class="sw-label"><input type="checkbox"><span class="sw-track"><span class="sw-thumb"></span></span>Post-session analytics</label>
-            </div>
-          </div>
-          <div>
-            <lbl style="display:block;margin-bottom:10px;">Seller tier</lbl>
-            <div style="display:flex;flex-direction:column;gap:9px;">
-              <label class="rad-label"><input type="radio" name="tier" checked><span class="rad-box"></span>Starter</label>
-              <label class="rad-label"><input type="radio" name="tier"><span class="rad-box"></span>Pro</label>
-              <label class="rad-label"><input type="radio" name="tier"><span class="rad-box"></span>Enterprise</label>
-            </div>
-            <div style="margin-top:14px;">
-              <lbl>VIP threshold — $<span id="vipval">2,000</span></lbl>
-              <input class="rng" type="range" min="100" max="10000" value="2000" step="100" oninput="document.getElementById('vipval').textContent=Number(this.value).toLocaleString()">
-            </div>
-          </div>
-        </div>
-        <button class="gl btn btn-p" style="width:100%;justify-content:center;" onclick="toast('success','Welcome to Livlis','Your account is being set up now.')">Get started →</button>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- ACCORDION -->
-    <section class="section" id="how">
-      <div class="sh"><h2 class="st">How Livlis works</h2><span class="ss">Click to expand</span></div>
-      <div class="acc" id="accordion">
-        <div class="gl acc-item open"><button class="acc-trigger" onclick="accToggle(this)" aria-expanded="true">How does Livlis know who is in my stream?<span class="acc-icon">▾</span></button><div class="acc-body"><div class="acc-content">Livlis integrates with your Whatnot order history through CSV import and the Whatnot Seller API. When a viewer joins your stream, Livlis matches them against your buyer database and surfaces their purchase history, brand affinity, and predicted intent in real time.</div></div></div>
-        <div class="gl acc-item"><button class="acc-trigger" onclick="accToggle(this)" aria-expanded="false">What is brand affinity and how is it calculated?<span class="acc-icon">▾</span></button><div class="acc-body"><div class="acc-content">Brand affinity is calculated by analyzing the frequency, recency, and dollar value of purchases by brand across all sessions, then normalized into a percentage score. A buyer who consistently purchases Louis Vuitton at high value will have a near-perfect LV affinity score.</div></div></div>
-        <div class="gl acc-item"><button class="acc-trigger" onclick="accToggle(this)" aria-expanded="false">How does the VIP threshold work?<span class="acc-icon">▾</span></button><div class="acc-body"><div class="acc-content">You define your own VIP threshold based on what makes sense for your community. A smaller seller might set it at $200 lifetime spend. A seller operating at a larger scale might set it at $2,000 or higher. Livlis flags VIP buyers the moment they join your stream regardless of setting.</div></div></div>
-        <div class="gl acc-item"><button class="acc-trigger" onclick="accToggle(this)" aria-expanded="false">Is my buyer data private?<span class="acc-icon">▾</span></button><div class="acc-body"><div class="acc-content">Your data is private to your account. Livlis does not share buyer information between sellers, does not sell data to third parties, and all processing happens within a secure encrypted environment. Your buyer relationships are yours.</div></div></div>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- STEPPER -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Getting started</h2><span class="ss">Four steps to your first live session</span></div>
-      <div class="stepper" id="stepper">
-        <div class="step done"><div style="display:flex;align-items:center;gap:7px;"><div class="step-node" aria-label="Step 1 done">✓</div><span class="step-lbl">Create account</span></div><div class="step-conn"></div></div>
-        <div class="step done"><div style="display:flex;align-items:center;gap:7px;"><div class="step-node" aria-label="Step 2 done">✓</div><span class="step-lbl">Import data</span></div><div class="step-conn"></div></div>
-        <div class="step active"><div style="display:flex;align-items:center;gap:7px;"><div class="step-node" aria-label="Step 3 current" aria-current="step">3</div><span class="step-lbl">Set VIP rules</span></div><div class="step-conn"></div></div>
-        <div class="step"><div style="display:flex;align-items:center;gap:7px;"><div class="step-node" aria-label="Step 4 pending">4</div><span class="step-lbl">Go live</span></div></div>
-      </div>
-      <div class="btn-row" style="margin-top:14px;">
-        <button class="gl btn btn-g btn-sm" id="sp">← Back</button>
-        <button class="gl btn btn-p btn-sm" id="sn">Continue →</button>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- TOASTS -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Live notifications</h2><span class="ss">Click to trigger · Auto-dismiss</span></div>
-      <div class="btn-row">
-        <button class="gl btn btn-g" onclick="toast('success','VIP buyer joined','Sarah K. just joined your stream.')">VIP joined</button>
-        <button class="gl btn btn-g" onclick="toast('success','Purchase made','Marcus R. purchased Off-White hoodie for $380.')">Purchase</button>
-        <button class="gl btn btn-g" onclick="toast('warning','High intent buyer','Jamie L. has been watching for 15 minutes.')">High intent</button>
-        <button class="gl btn btn-g" onclick="toast('info','Session milestone','You have hit $5,000 in revenue this session.')">Milestone</button>
-        <button class="gl btn btn-g" onclick="toast('error','Connection lost','Reconnecting to Whatnot API…')">Error</button>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- BADGES -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Buyer signals &amp; tags</h2><span class="ss">Status badges · Brand tags</span></div>
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <div class="btn-row">
-          <span class="badge b-red"><span class="bdot"></span>VIP active</span>
-          <span class="badge b-grn"><span class="bdot"></span>Just purchased</span>
-          <span class="badge b-amb">High intent</span>
-          <span class="badge b-wht">First session</span>
-          <span class="badge b-vio">Offline</span>
-        </div>
-        <div class="tags">
-          <span class="tag">Louis Vuitton</span>
-          <span class="tag">Dior</span>
-          <span class="tag">Off-White</span>
-          <span class="tag">Chanel</span>
-          <span class="tag">Gucci</span>
-          <span class="tag">Hermès</span>
-          <span class="tag">Balenciaga</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- NOTIFICATIONS -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Stream alerts</h2><span class="ss">Hover to slide</span></div>
-      <div>
-        <div class="gl notif"><div class="notif-ico nico-r">🏆</div><div><div class="notif-t">VIP buyer joined</div><div class="notif-d">Sarah K. just entered your stream — $2,140 in lifetime spend.</div></div><span class="notif-time">Just now</span></div>
-        <div class="gl notif"><div class="notif-ico nico-w">💳</div><div><div class="notif-t">Purchase confirmed</div><div class="notif-d">Marcus R. purchased Off-White hoodie — $380.</div></div><span class="notif-time">2m ago</span></div>
-        <div class="gl notif"><div class="notif-ico nico-a">🎯</div><div><div class="notif-t">High intent signal</div><div class="notif-d">Jamie L. has been watching for 15 minutes without purchasing.</div></div><span class="notif-time">8m ago</span></div>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- SKELETON -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Loading states</h2><span class="ss">Shimmer while buyer data syncs</span></div>
-      <div class="card-grid">
-        <div class="gl skel-layout"><div class="skel-row"><div class="skel skel-c" style="width:44px;height:44px;flex-shrink:0"></div><div class="skel-lines"><div class="skel skel-t" style="width:68%"></div><div class="skel skel-t" style="width:45%"></div></div></div><div class="skel skel-t" style="width:100%"></div><div class="skel skel-t" style="width:85%"></div><div class="skel skel-t" style="width:38%;height:22px;border-radius:50px"></div></div>
-        <div class="gl skel-layout"><div class="skel skel-h" style="width:58%"></div><div class="skel skel-t" style="width:100%;height:100px;border-radius:12px"></div><div style="display:flex;gap:7px"><div class="skel skel-t" style="width:70px;height:20px;border-radius:50px"></div><div class="skel skel-t" style="width:55px;height:20px;border-radius:50px"></div></div></div>
-        <div class="gl skel-layout"><div class="skel skel-t" style="width:100%;height:140px;border-radius:14px"></div><div class="skel skel-t" style="width:55%"></div><div class="skel skel-t" style="width:78%"></div></div>
-      </div>
-    </section>
-
-    <div class="div"></div>
-
-    <!-- ANIMATIONS -->
-    <section class="section">
-      <div class="sh"><h2 class="st">Live animations</h2><span class="ss">Pure CSS · Built for real-time</span></div>
-      <div class="anim-grid">
-        <div class="gl anim-demo"><div class="anim-orb"></div><span class="anim-lbl">1 · Liquid morph</span></div>
-        <div class="gl anim-demo"><div class="anim-orb"></div><span class="anim-lbl">2 · Shimmer</span></div>
-        <div class="gl anim-demo"><div class="anim-orb"></div><span class="anim-lbl">3 · Float</span></div>
-        <div class="gl anim-demo"><div class="anim-orb"></div><span class="anim-lbl">4 · Edge glow</span></div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="footer-logo">Livlis</div>
-      <p class="footer-sub">Livestream selling intelligence · Powered by AI · Built for Whatnot sellers</p>
-    </footer>
-
+<div class="preview-wrap" id="dashboard">
+  <div class="centered">
+    <div class="section-label">Live dashboard</div>
+    <h2 class="section-title">Your stream, intelligently surfaced.</h2>
+    <p class="section-sub">A real-time view of who is in your stream, what they buy, and what your AI says they will do next.</p>
   </div>
-</main>
+  <div class="dashboard">
+    <div class="db-header">
+      <div><div class="db-title">Sunday Drop #14</div><div class="db-session">2h 14m elapsed</div></div>
+      <div class="db-live"><div class="db-live-dot"></div>LIVE</div>
+    </div>
+    <div class="db-stats">
+      <div class="db-stat"><div class="stat-l">Revenue</div><div class="stat-v">$4,820</div><div class="stat-s s-grn">↑ 23% vs last show</div></div>
+      <div class="db-stat"><div class="stat-l">Active viewers</div><div class="stat-v">142</div><div class="stat-s s-grn">↑ 18 last 5 min</div></div>
+      <div class="db-stat"><div class="stat-l">Orders</div><div class="stat-v">38</div><div class="stat-s s-grn">↑ 12 this hour</div></div>
+      <div class="db-stat"><div class="stat-l">VIP buyers live</div><div class="stat-v">3</div><div class="stat-s s-red">Above $2,000 threshold</div></div>
+    </div>
+    <div class="db-body">
+      <div class="db-left">
+        <div class="db-ph"><div class="ph-t">Buyer leaderboard</div><div class="ph-s">Ranked by lifetime spend</div></div>
+        <div class="brow"><div class="brank top">I</div><div class="bav" style="background:#fff5f5;color:#dc2626;">SK</div><div class="binfo"><div class="bname">Sarah K. <span class="bvip">VIP</span></div><div class="btags"><span class="btag" style="background:#f5f0ff;color:#7c3aed;">Louis Vuitton</span><span class="btag" style="background:#fdf4ff;color:#a21caf;">Dior</span></div></div><div class="bspend"><div class="bval">$2,140</div><div class="bcnt">14 orders</div></div></div>
+        <div class="brow"><div class="brank top">II</div><div class="bav" style="background:#f8f8f8;color:#555;">MR</div><div class="binfo"><div class="bname">Marcus R. <span class="bvip">VIP</span></div><div class="btags"><span class="btag" style="background:#f0f9ff;color:#0369a1;">Off-White</span><span class="btag" style="background:#f0fdf4;color:#15803d;">Gucci</span></div></div><div class="bspend"><div class="bval">$2,080</div><div class="bcnt">11 orders</div></div></div>
+        <div class="brow"><div class="brank top">III</div><div class="bav" style="background:#fdf4ff;color:#a21caf;">JL</div><div class="binfo"><div class="bname">Jamie L. <span class="bvip">VIP</span></div><div class="btags"><span class="btag" style="background:#fff7ed;color:#c2410c;">Chanel</span></div></div><div class="bspend"><div class="bval">$2,010</div><div class="bcnt">9 orders</div></div></div>
+        <div class="brow"><div class="brank">IV</div><div class="bav" style="background:#fffbeb;color:#b45309;">AT</div><div class="binfo"><div class="bname">Aaliyah T.</div><div class="btags"><span class="btag" style="background:#fdf4ff;color:#a21caf;">Dior</span></div></div><div class="bspend"><div class="bval">$980</div><div class="bcnt">7 orders</div></div></div>
+        <div class="brow"><div class="brank">V</div><div class="bav" style="background:#f0f9ff;color:#0369a1;">DC</div><div class="binfo"><div class="bname">Devon C.</div><div class="btags"><span class="btag" style="background:#f0f9ff;color:#0369a1;">Off-White</span></div></div><div class="bspend"><div class="bval">$760</div><div class="bcnt">5 orders</div></div></div>
+      </div>
+      <div class="db-right">
+        <div class="db-ph"><div class="ph-t">AI insights</div><div class="ph-s">Updated 30s ago</div></div>
+        <div class="insight"><div class="ins-l">VIP alert</div><div class="ins-t"><strong>Sarah K.</strong> just joined. She has purchased LV in 3 of your last 4 sessions.</div></div>
+        <div class="insight"><div class="ins-l">Brand signal</div><div class="ins-t"><strong>60% of active viewers</strong> have purchased Dior or LV before. Strong luxury intent tonight.</div></div>
+        <div class="insight"><div class="ins-l">Purchase prediction</div><div class="ins-t"><strong>Marcus R.</strong> typically buys within 20 minutes. He has been watching for 18.</div></div>
+        <div class="db-ph" style="border-top:1px solid #f0f0f0;"><div class="ph-t">Live activity</div></div>
+        <div class="arow"><div class="aico a-buy">🛍</div><div style="flex:1;"><div class="amain"><strong>Sarah K.</strong> purchased LV Neverfull MM</div><div class="atime">Just now</div></div><div class="aamt">$320</div></div>
+        <div class="arow"><div class="aico a-join">👤</div><div style="flex:1;"><div class="amain"><strong>Marcus R.</strong> joined the stream</div><div class="atime">2 min ago</div></div><div class="aamt" style="color:#E53935;font-size:11px;font-weight:700;">VIP</div></div>
+        <div class="arow"><div class="aico a-buy">🛍</div><div style="flex:1;"><div class="amain"><strong>Jamie L.</strong> purchased Chanel classic flap</div><div class="atime">5 min ago</div></div><div class="aamt">$540</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="features-wrap" id="features">
+  <div class="centered">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything you need to sell smarter.</h2>
+    <p class="section-sub">Built specifically for live commerce on Whatnot. No generic CRM fluff.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-ico fi-r">🎯</div><div class="feat-title">Real-time buyer profiles</div><div class="feat-body">The moment a viewer joins your stream, Livlis surfaces their full purchase history, brand preferences, and spending patterns instantly.</div></div>
+    <div class="feat-card"><div class="feat-ico fi-g">🧠</div><div class="feat-title">AI purchase predictions</div><div class="feat-body">Anthropic-powered intelligence analyzes viewer behavior to predict who is about to buy and what they are most likely to purchase next.</div></div>
+    <div class="feat-card"><div class="feat-ico fi-g">👑</div><div class="feat-title">Seller-defined VIP rules</div><div class="feat-body">You set your own VIP threshold. A high-volume seller might set $5,000 lifetime spend. A newer seller might set $200. Your community, your rules.</div></div>
+    <div class="feat-card"><div class="feat-ico fi-g">📊</div><div class="feat-title">Brand affinity scoring</div><div class="feat-body">Every buyer gets a brand affinity score built from their purchase history across all sessions. Know who loves Louis Vuitton before you list it.</div></div>
+    <div class="feat-card"><div class="feat-ico fi-g">📥</div><div class="feat-title">CSV import and AI parsing</div><div class="feat-body">Upload your Whatnot order export and Livlis automatically parses, normalizes, and loads your buyer data. No manual entry, no cleanup.</div></div>
+    <div class="feat-card"><div class="feat-ico fi-g">⚡</div><div class="feat-title">Live activity feed</div><div class="feat-body">A real-time stream of purchases, joins, and AI alerts so you never miss a moment to engage your best buyers at exactly the right time.</div></div>
+  </div>
+</div>
+
+<div class="how-wrap" id="how">
+  <div class="how-inner">
+    <div class="centered">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Up and running in minutes.</h2>
+      <p class="section-sub">Four steps from signup to your first live session with full buyer intelligence.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Connect your store</div><div class="step-body">Link your Whatnot seller account and upload your order history to build your buyer database.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Set your VIP rules</div><div class="step-body">Define what VIP means for your community. Lifetime spend, session frequency, or both.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Go live</div><div class="step-body">Open your Livlis dashboard alongside your stream. Buyer intelligence surfaces automatically as viewers join.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Sell smarter</div><div class="step-body">Act on AI insights in real time. Greet VIPs, read the room, and close more sales with context you never had before.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="vip-wrap">
+  <div class="vip-inner">
+    <div class="vip-text">
+      <div class="section-label">VIP settings</div>
+      <h2>Your community, your definition of VIP.</h2>
+      <p>Every seller operates at a different scale. A seller with 500K followers has buyers spending thousands per session. A newer seller might celebrate a $200 regular. Livlis never assumes what VIP means for you.</p>
+      <p>Set your own threshold and Livlis flags the right people at exactly the right moment, every time.</p>
+    </div>
+    <div class="vip-ui">
+      <div class="vip-ph"><div class="vip-ph-t">VIP threshold settings</div><div class="vip-ph-s">Define VIP for your community</div></div>
+      <div class="vip-body">
+        <div class="vip-lbl">Lifetime spend threshold</div>
+        <div class="vip-sub">Buyers who reach this amount across all sessions will be marked as VIP and flagged when they join your stream.</div>
+        <div class="vip-row">
+          <input type="range" class="vip-slider" min="100" max="10000" step="100" value="2000" id="vs" oninput="document.getElementById('vv').textContent='$'+Number(this.value).toLocaleString()">
+          <span class="vip-val" id="vv">$2,000</span>
+        </div>
+        <div class="vip-presets">
+          <span class="vip-preset" onclick="sv(500)">$500</span>
+          <span class="vip-preset" onclick="sv(1000)">$1,000</span>
+          <span class="vip-preset" onclick="sv(2000)">$2,000</span>
+          <span class="vip-preset" onclick="sv(5000)">$5,000</span>
+          <span class="vip-preset" onclick="sv(10000)">$10,000</span>
+        </div>
+        <div class="vip-preview">
+          <div class="vip-prev-lbl">Qualifying at current threshold</div>
+          <div class="vip-prow"><span>Sarah K.</span><span style="color:#16a34a;font-weight:500;">$2,140 · qualifies</span></div>
+          <div class="vip-prow"><span>Marcus R.</span><span style="color:#16a34a;font-weight:500;">$2,080 · qualifies</span></div>
+          <div class="vip-prow"><span>Jamie L.</span><span style="color:#16a34a;font-weight:500;">$2,010 · qualifies</span></div>
+          <div class="vip-prow"><span>Aaliyah T.</span><span style="color:#bbb;">$980 · below threshold</span></div>
+        </div>
+        <button class="vip-save">Save VIP settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="csv-wrap">
+  <div class="csv-inner">
+    <div class="csv-ui">
+      <div class="db-ph"><div class="ph-t">Import order data</div><div class="ph-s">AI parses your export automatically</div></div>
+      <div class="csv-drop">
+        <div class="csv-ico">⬆</div>
+        <div class="csv-title">Drop your Whatnot order export here</div>
+        <div class="csv-sub">Livlis will parse, normalize, and load your buyer data automatically using AI.</div>
+        <div class="csv-fmts"><span class="csv-fmt">Whatnot CSV</span><span class="csv-fmt">Order export</span><span class="csv-fmt">Manual upload</span></div>
+        <button class="csv-btn">Choose file</button>
+      </div>
+      <div style="border-top:1px solid #f0f0f0;"></div>
+      <div class="parse-wrap" style="margin-top:12px;">
+        <div class="parse-lbl">Last import · Sunday Drop #13 · 847 rows</div>
+        <div class="prow"><span class="pico" style="color:#16a34a;">✓</span><span class="ptext">Buyer profiles created and matched</span><span class="pstatus ps-done">312 buyers</span></div>
+        <div class="prow"><span class="pico" style="color:#16a34a;">✓</span><span class="ptext">Brand affinity scores calculated</span><span class="pstatus ps-done">Done</span></div>
+        <div class="prow"><span class="pico" style="color:#16a34a;">✓</span><span class="ptext">Purchase predictions updated</span><span class="pstatus ps-done">Done</span></div>
+        <div class="prow"><span class="pico" style="color:#f59e0b;">⟳</span><span class="ptext">VIP thresholds being re-evaluated</span><span class="pstatus ps-proc">Processing</span></div>
+      </div>
+    </div>
+    <div class="vip-text">
+      <div class="section-label">Data import</div>
+      <h2>Your order history, instantly understood.</h2>
+      <p>Upload your Whatnot CSV and Livlis does the rest. Buyer profiles are built automatically, brand affinities are calculated, and VIP status is applied based on your rules.</p>
+      <p>No manual data entry. No spreadsheet cleanup. Just upload and go live.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cta-wrap" id="cta">
+  <div class="hero-badge" style="margin-bottom:20px;"><div class="badge-dot"></div>Now in development</div>
+  <h2 class="cta-title">Ready to sell smarter?</h2>
+  <p class="cta-sub">Livlis is built for serious Whatnot sellers. Join the early access list.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+    <a href="mailto:ariasg1214@gmail.com" class="btn-p">Request early access →</a>
+    <a href="https://github.com/geeohw" class="btn-g" target="_blank">View on GitHub</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<footer>
+  <div class="foot-logo"><div class="foot-dot"></div><span class="foot-name">Livlis</span></div>
+  <div class="foot-sub">Livestream selling intelligence · Built for Whatnot sellers · livlis.io</div>
+</footer>
 
 <script>
-// Toast
-function toast(type,title,desc){
-  var r=document.getElementById('toasts');
-  var t=document.createElement('div');
-  var icons={success:'✓',error:'✕',warning:'⚠',info:'ℹ'};
-  var cls={success:'t-s',error:'t-e',warning:'t-w',info:'t-i'};
-  t.className='gl toast '+cls[type];
-  t.innerHTML='<span class="toast-icon">'+icons[type]+'</span><div class="toast-body"><div class="toast-title">'+title+'</div>'+(desc?'<div class="toast-desc">'+desc+'</div>':'')+'</div><span class="toast-close">✕</span>';
-  r.appendChild(t);
-  var dismiss=function(){t.classList.add('out');t.addEventListener('animationend',function(){t.remove()},{once:true});};
-  t.addEventListener('click',dismiss);
-  setTimeout(dismiss,4000);
-}
-
-// Accordion
-function accToggle(btn){
-  var item=btn.closest('.acc-item');
-  var isOpen=item.classList.contains('open');
-  item.classList.toggle('open',!isOpen);
-  btn.setAttribute('aria-expanded',String(!isOpen));
-}
-
-// Tabs
-document.querySelectorAll('.tab-btn').forEach(function(btn,i,all){
-  btn.addEventListener('click',function(){
-    all.forEach(function(b){b.setAttribute('aria-selected','false');});
-    btn.setAttribute('aria-selected','true');
-    document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('on');});
-    document.getElementById(btn.getAttribute('aria-controls')).classList.add('on');
-  });
-});
-
-// Nav
-function navClick(el){
-  el.closest('.nav').querySelectorAll('.nav-item').forEach(function(i){i.classList.remove('on');});
-  el.classList.add('on');
-}
-
-// Toggle
-function togClick(el){
-  el.closest('.toggle').querySelectorAll('.tog-opt').forEach(function(o){o.classList.remove('on');});
-  el.classList.add('on');
-}
-
-// Stepper
-(function(){
-  var steps=Array.from(document.querySelectorAll('#stepper .step'));
-  var cur=steps.findIndex(function(s){return s.classList.contains('active');});
-  function update(i){
-    steps.forEach(function(s,j){
-      s.classList.toggle('done',j<i);
-      s.classList.toggle('active',j===i);
-      var n=s.querySelector('.step-node');
-      if(n)n.textContent=j<i?'✓':String(j+1);
-    });
-    cur=i;
-    document.getElementById('sp').disabled=i===0;
-    document.getElementById('sn').disabled=i===steps.length-1;
-  }
-  document.getElementById('sp').addEventListener('click',function(){if(cur>0)update(cur-1);});
-  document.getElementById('sn').addEventListener('click',function(){if(cur<steps.length-1)update(cur+1);});
-  update(cur>=0?cur:0);
-})();
+function sv(val){document.getElementById('vs').value=val;document.getElementById('vv').textContent='$'+val.toLocaleString();}
 </script>
 </body>
 </html>
